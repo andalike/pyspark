@@ -4,7 +4,7 @@ EXAMPLE 1: BASIC FILTER
 This example demonstrates basic filtering operations in Spark.
 - Filters transactions where price > 500
 - Shows how to use filter() and select() operations
-- Counts total matching records
+- Counts the total matching records
 """
 
 from pyspark.sql import SparkSession
@@ -22,6 +22,6 @@ result = df.filter(col("price") > 500).select("product_id", "price").limit(10)
 result.show()
 
 total = df.filter(col("price") > 500).count()
-print(f"Total products with price > 500: {total}")
+print(f"Total number of products with price > 500: {total}")
 
 spark.stop()
